@@ -18,14 +18,13 @@ npm run preview
 
 ## Deploy to Cloudflare Workers
 
-After building the static site, deploy the `dist` directory with Wrangler:
+Deploy the static site with Wrangler:
 
 ```sh
-npm run build
 npx wrangler deploy
 ```
 
-`wrangler.jsonc` configures Wrangler to publish the generated static assets.
+`wrangler.jsonc` runs `npm run build` before publishing the generated `dist` assets.
 
 The main page and its client-side views live in `src/pages/index.astro`. Shared document metadata and styles are in `src/layouts/SiteLayout.astro` and `src/styles/global.css`; progressive enhancement and the interactive UI are in `src/scripts/site.js`.
 
