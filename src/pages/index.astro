@@ -1,0 +1,166 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const navItems = ['home', 'work', 'services', 'pricing', 'about', 'contact'];
+const projects = [
+  {
+    id: 'kova-ceramics',
+    title: 'Kova Ceramics',
+    category: 'E-Commerce',
+    subtitle: 'Custom WooCommerce',
+    metrics: ['0.6s Load', '+42% Conversion'],
+    summary: 'A plugin-heavy store rebuilt into a fast, tactile shopping experience for mobile buyers.',
+    problem: 'Heavy page-builder scripts and more than 30 plugins caused slow mobile loads and abandoned carts.',
+    solution: 'A lean custom theme, simpler product pages, and a friction-free mobile checkout.',
+    outcomes: ['0.6s average mobile load time', '+42% checkout conversion', 'Zero page-builder bloat'],
+    color: 'sand',
+  },
+  {
+    id: 'the-dispatch',
+    title: 'The Dispatch',
+    category: 'Custom CMS',
+    subtitle: 'Publishing Platform',
+    metrics: ['12k+ Articles', '99/100 Speed'],
+    summary: 'A distraction-free editorial hub serving thousands of articles without sluggish dashboards.',
+    problem: 'Slow publishing tools, messy formatting, and declining search speed across a growing archive.',
+    solution: 'A streamlined publishing workflow with fast article templates and clean category navigation.',
+    outcomes: ['12k+ articles served', '99/100 mobile speed score', 'Faster daily publishing'],
+    color: 'blue',
+  },
+  {
+    id: 'northline-logistics',
+    title: 'Northline Logistics',
+    category: 'Web Tool',
+    subtitle: 'Dispatch Portal',
+    metrics: ['14 hrs/wk Saved', '$0/mo SaaS'],
+    summary: 'Disconnected spreadsheets replaced with a role-based dispatch portal owned by the operations team.',
+    problem: 'Dispatchers spent over 14 hours each week updating spreadsheets and replying to status emails.',
+    solution: 'A single-source dispatch portal with live filters, client permissions, and exportable summaries.',
+    outcomes: ['14 hours saved each week', '$0 monthly per-seat SaaS fees', 'Adopted by active clients in week one'],
+    color: 'dark',
+  },
+  {
+    id: 'alder-wholesale',
+    title: 'Alder Wholesale',
+    category: 'E-Commerce',
+    subtitle: 'B2B Order Matrix',
+    metrics: ['3x Faster Reorders', '18 Plugins Removed'],
+    summary: 'A bulk-order matrix that made repeat wholesale orders faster and eliminated fragile plugins.',
+    problem: 'Trade buyers had to navigate dozens of product pages to place repeat bulk orders.',
+    solution: 'A fast bulk-order table with account pricing, instant quantity updates, and a leaner backend.',
+    outcomes: ['3x faster repeat orders', '18 redundant plugins removed', 'Reliable peak-season checkout'],
+    color: 'sand',
+  },
+  {
+    id: 'studio-vermeer',
+    title: 'Studio Vermeer',
+    category: 'Portfolio',
+    subtitle: 'Architectural Portfolio',
+    metrics: ['0.5s Load', '+58% Inquiries'],
+    summary: 'A gallery-grade portfolio that showcases architectural work without slow image payloads.',
+    problem: 'High-resolution images caused long mobile pauses before prospective clients could see the work.',
+    solution: 'Responsive image delivery, disciplined typography, and a clean project inquiry flow.',
+    outcomes: ['0.5s average page load', '+58% qualified inquiries', 'Photography stays the focus'],
+    color: 'sand',
+  },
+];
+const tiers = [
+  { name: 'MVP / Proof of Concept', price: '$5,500', timeline: '3–5 weeks', budget: 'MVP $5,500', features: ['Core product workflow', 'User accounts & login', 'Responsive interface', 'Launch-ready deployment', 'Full ownership handoff'] },
+  { name: 'Business Web App', price: '$12,000', timeline: '6–10 weeks', budget: 'Business App $12,000', featured: true, features: ['Multi-role permissions', 'Custom admin dashboard', 'Payments & integrations', 'Automated QA testing', 'Team walkthrough & docs'] },
+  { name: 'Custom Platform', price: 'From $24,000', timeline: '10–16+ weeks', budget: 'Custom Platform $24,000+', features: ['Complex multi-module workflows', 'Real-time operations', 'Custom reports & exports', 'Scalable infrastructure', 'Priority launch support'] },
+];
+---
+
+<SiteLayout>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" data-route="home"><span class="logo-mark">BE</span><span>BUILD IT EARLY</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        {navItems.map((item) => <a href={`#${item}`} class:list={['nav-link', { active: item === 'home' }]} data-route={item}>{item[0].toUpperCase() + item.slice(1)}</a>)}
+      </nav>
+      <a href="#brief" class="btn btn-dark btn-sm header-cta" data-route="brief">Start a Brief</a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"></path></svg>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    {navItems.map((item) => <a href={`#${item}`} data-route={item}>{item[0].toUpperCase() + item.slice(1)}</a>)}
+    <a href="#brief" class="btn btn-dark" data-route="brief">Start a Brief</a>
+  </nav>
+
+  <main id="view-home" class="spa-view active">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Founder-led engineering studio</span>
+          <h1>Your digital product, <span class="headline-accent">built right the first time.</span></h1>
+          <p class="lead">Stop paying the rebuild tax. We design high-converting websites, engineer custom web apps and portals, and build foundations you won't have to replace in 18 months.</p>
+          <div class="hero-ctas"><a href="#brief" class="btn btn-primary" data-route="brief">Start a Project →</a><a href="#work" class="btn btn-outline" data-route="work">Explore our work</a></div>
+          <p class="trust-line">100% CODE OWNERSHIP · ZERO BLOAT · UNDER 24H RESPONSE</p>
+        </div>
+        <aside class="spec-card" aria-label="Four-year cost comparison">
+          <div class="spec-card-head"><span class="spec-title">4-Year Cost Comparison</span><span class="spec-badge">STUDIO SPEC</span></div>
+          <div class="cost-row"><div class="cost-row-meta"><span>Rebuild cycle (3 redesigns)</span><strong>3.0× COST</strong></div><div class="cost-track"><span class="cost-fill bad"></span></div><p class="caption">Bloated templates, breaking plugins, and lost momentum every 18 months.</p></div>
+          <div class="cost-row"><div class="cost-row-meta"><span><strong>Build It Early (one foundation)</strong></span><strong class="accent-text">1.0× COST</strong></div><div class="cost-track"><span class="cost-fill good"></span></div><p class="caption">Clean ownership, fast load times, and room to grow without starting over.</p></div>
+          <div class="metrics"><div><strong>0.6s</strong><span>Avg LCP</span></div><div><strong>0</strong><span>Page builders</span></div><div><strong>100%</strong><span>Ownership</span></div></div>
+        </aside>
+      </div>
+    </section>
+    <section class="section-tight"><div class="container proof-grid"><div><strong>100%</strong><span>Code & data ownership</span></div><div><strong>2–6 wk</strong><span>Typical delivery window</span></div><div><strong>40 / 35 / 25</strong><span>Web / Apps / SEO focus</span></div><div><strong>&lt;24h</strong><span>Direct engineer response</span></div></div></section>
+    <section class="section"><div class="container">
+      <div class="section-head"><div class="section-head-copy"><span class="eyebrow">Recent foundations in production</span><h2>Real systems built to load fast and hold up under load.</h2></div><a href="#work" class="btn btn-outline btn-sm" data-route="work">Explore all 5 projects →</a></div>
+      <div class="grid-2 work-grid">{projects.slice(0, 4).map((project) => <article class="work-card" data-project={JSON.stringify(project)} data-open-case={project.id} tabindex="0" role="button" aria-label={`View case study: ${project.title}`}><div class:list={['preview', project.color]}><span class="preview-url">{project.title.toLowerCase().replaceAll(' ', '')}.com</span><strong>{project.subtitle}</strong><span class="preview-stat">{project.metrics[0]}</span></div><div class="work-body"><div class="work-title"><h3>{project.title}</h3><span class="tag">{project.category}</span></div><p>{project.summary}</p><div class="tag-row">{project.metrics.map((metric) => <span class="tag tag-accent">{metric}</span>)}</div><span class="work-link">Inspect case study →</span></div></article>)}</div>
+    </div></section>
+    <section class="section"><div class="container"><div class="section-head"><div class="section-head-copy"><span class="eyebrow">15-second setup finder</span><h2>Not sure what foundation you actually need?</h2><p class="lead">Answer three quick questions and we will recommend the cleanest setup—with the headaches it avoids.</p></div></div>
+      <div class="finder-grid"><div class="finder-steps">
+        <div><span class="finder-step-label">01 / What are you building?</span><div class="chip-group" id="finderQ1"><button class="chip selected" data-val="store">Online Store</button><button class="chip" data-val="site">Company Site</button><button class="chip" data-val="cms">Content & Publishing Hub</button><button class="chip" data-val="tool">Custom Tool or Portal</button></div></div>
+        <div><span class="finder-step-label">02 / Who updates it day-to-day?</span><div class="chip-group" id="finderQ2"><button class="chip selected" data-val="founder">Founder & Small Team</button><button class="chip" data-val="marketing">Marketing & Editors</button><button class="chip" data-val="ops">Operations & Staff</button></div></div>
+        <div><span class="finder-step-label">03 / Biggest priority?</span><div class="chip-group" id="finderQ3"><button class="chip selected" data-val="speed">Fast Launch & Speed</button><button class="chip" data-val="workflow">Custom Workflows</button><button class="chip" data-val="fix">Fix Slow Existing Site</button></div></div>
+      </div><aside class="finder-result" aria-live="polite"><span class="eyebrow">Recommended setup</span><h3 id="finderRecTitle">Lean E-Commerce Foundation</h3><p id="finderRecDesc"></p><span class="finder-timeline" id="finderRecTimeline">Timeline: 4–6 weeks</span><div class="finder-avoid"><strong>Headaches avoided</strong><span id="finderRecAvoid"></span></div><button class="btn btn-primary" id="attachFinderBtn">Attach Setup to Brief →</button></aside></div>
+    </div></section>
+    <section class="section"><div class="container"><div class="section-head"><div class="section-head-copy"><span class="eyebrow">Zero friction guarantee</span><h2>Six things you will never deal with here.</h2></div></div><div class="grid-3">{[
+      ['Chase developers for tiny edits', 'Your team can update copy, pages, and listings without waiting on a ticket queue.'],
+      ['Babysit 40-plugin breakage', 'Lean setups mean routine updates never break your checkout, forms, or layout.'],
+      ['Rebuild again in 18 months', 'Foundations absorb new features, pages, and traffic cleanly.'],
+      ['Deal with hostage code or lock-in', 'Every repo, domain, design file, and account belongs to you.'],
+      ['Lose sales to bloated page builders', 'Fast mobile loads and clear conversion flows beat heavy themes.'],
+      ['Pay surprise agency retainers', 'Clear fixed scopes and transparent milestones—no surprise invoices.'],
+    ].map(([title, description], index) => <article class="card"><span class="step-num">NO-0{index + 1}</span><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>
+    <section class="section"><div class="container"><div class="section-head"><div class="section-head-copy"><span class="eyebrow">How we work</span><h2>A focused four-step roadmap from brief to handover.</h2></div></div><div class="grid-4">{[['Discovery & Architecture', 'Goals, user flows, scope, and timeline agreed before building.'], ['Design & Prototyping', 'Interactive layouts reviewed early for clarity and mobile usability.'], ['Engineering & Staging', 'Weekly staging previews to test on your phone and laptop.'], ['QA, SEO & Handover', 'Speed verification, technical SEO, walkthrough, and ownership transfer.']].map(([title, description], i) => <article class="card"><span class="step-num">0{i + 1} / DELIVERY</span><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>
+    <section class="section"><div class="container"><div class="section-head"><div class="section-head-copy"><span class="eyebrow">Why Build It Early</span><h2>Founder-led, transparent, and built around ownership.</h2></div></div><div class="table-wrap"><table><thead><tr><th>Criteria</th><th class="col-highlight">Build It Early</th><th>Traditional Agency</th><th>Freelancers</th></tr></thead><tbody><tr><td>Ownership</td><td class="col-highlight">100% yours on handover</td><td>Often proprietary setup</td><td>Inconsistent documentation</td></tr><tr><td>Who writes code</td><td class="col-highlight">Senior founder-led engineers</td><td>Junior staff after sales call</td><td>Single generalist</td></tr><tr><td>Pricing</td><td class="col-highlight">Fixed scopes & milestones</td><td>High retainers & add-ons</td><td>Open-ended hourly drift</td></tr><tr><td>Delivery</td><td class="col-highlight">2–6 weeks typical</td><td>3–6 months</td><td>Unpredictable schedules</td></tr></tbody></table></div></div></section>
+    <section class="section"><div class="container"><div class="section-head"><div class="section-head-copy"><span class="eyebrow">Custom web app pricing</span><h2>Clear investment tiers for custom web applications.</h2><p class="lead">Every tier focuses on outcomes, workflows, and reliable launch delivery.</p></div><a href="#pricing" class="btn btn-outline btn-sm" data-route="pricing">See full matrix →</a></div><div class="grid-3">{tiers.map((tier) => <article class:list={['tier-card', { featured: tier.featured }]}>{tier.featured && <span class="tier-badge">Most popular</span>}<div><h3>{tier.name}</h3><strong class="tier-price">{tier.price}</strong><p class="tier-timeline">{tier.timeline} delivery</p></div><ul>{tier.features.map((feature) => <li>{feature}</li>)}</ul><button class:list={['btn', tier.featured ? 'btn-primary' : 'btn-outline']} data-select-budget={tier.budget}>Select tier</button></article>)}</div></div></section>
+    <section class="section"><div class="container"><div class="section-head"><div class="section-head-copy"><span class="eyebrow">FAQ</span><h2>Straight answers before we start.</h2></div></div><div class="faq-list" id="homeFaqList">{[
+      ['How fast can we actually launch?', 'Company sites typically launch in 2–4 weeks. Stores and publishing hubs take 4–6 weeks, while custom apps range from 3–5 weeks for an MVP to 6–10 weeks for a business application.'],
+      ['Do I own 100% of the code, design, and accounts?', 'Yes. Every domain, repository, design file, and customer record belongs completely to you with zero vendor lock-in.'],
+      ['How do you avoid the rebuild tax?', 'We build clean, maintainable foundations matched directly to your team and workflow instead of stacking fragile plugins and heavy themes.'],
+      ['Who will I be talking to during the build?', 'You speak directly with the founder-led engineer and designer building your product. No account-manager middlemen.'],
+      ['How are projects billed?', 'Custom web apps follow a clear 40 / 30 / 30 milestone structure: kickoff, staging review, and launch/handover.'],
+      ['Can you fix or rebuild an existing slow website?', 'Yes. We audit sluggish sites, strip out bloat, preserve search rankings, and rebuild them into fast, easy-to-manage foundations.'],
+    ].map(([question, answer], i) => <div class="faq-item"><button class="faq-trigger" aria-expanded="false"><span><span class="faq-index">0{i + 1}</span>{question}</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-panel"><p>{answer}</p></div></div>)}</div></div></section>
+    <section class="section section-dark"><div class="container contact-band"><div><span class="eyebrow">Start a project</span><h2>Ready to stop paying the rebuild tax?</h2><p>Send a quick summary. We will reply within 24 hours with a clear next step and realistic timeline.</p><button class="btn btn-ghost-dark" data-copy-email="hello@builditearly.com">Copy hello@builditearly.com</button></div><form class="form-card" id="quickBriefForm"><div class="field"><label for="qbName">Name</label><input class="input" id="qbName" required /></div><div class="field"><label for="qbEmail">Work email</label><input class="input" id="qbEmail" type="email" required /></div><div class="field"><label for="qbGoal">What are you building?</label><textarea class="input" id="qbGoal" required></textarea></div><button class="btn btn-primary" type="submit">Prepare email brief</button><p class="success-box" id="qbSuccess" hidden>Email draft prepared. Send it from your mail app to complete your brief. Reference <span id="qbRef"></span>.</p></form></div></section>
+  </main>
+
+  <main id="view-work" class="spa-view"><section class="section"><div class="container"><div class="section-head"><div class="section-head-copy"><span class="eyebrow">Work archive</span><h1>Five foundations in production.</h1><p class="lead">Filter by category and inspect each project's challenge, solution, and outcomes.</p></div></div><div class="filter-bar" id="workFilters">{['All', 'E-Commerce', 'Custom CMS', 'Web Tool', 'Portfolio'].map((filter) => <button class:list={['chip', { selected: filter === 'All' }]} data-filter={filter}>{filter}</button>)}</div><div class="grid-2 work-grid" id="allWorkGrid">{projects.map((project) => <article class="work-card" data-project={JSON.stringify(project)} data-category={project.category} data-open-case={project.id} tabindex="0" role="button" aria-label={`View case study: ${project.title}`}><div class:list={['preview', project.color]}><span class="preview-url">{project.title}</span><strong>{project.subtitle}</strong><span class="preview-stat">{project.metrics[0]}</span></div><div class="work-body"><div class="work-title"><h3>{project.title}</h3><span class="tag">{project.category}</span></div><p>{project.summary}</p><div class="tag-row">{project.metrics.map((metric) => <span class="tag tag-accent">{metric}</span>)}</div><span class="work-link">Inspect case study →</span></div></article>)}</div></div></section></main>
+
+  <main id="view-services" class="spa-view"><section class="section"><div class="container"><div class="section-head"><div class="section-head-copy"><span class="eyebrow">Services</span><h1>Six ways we build—priced clearly from day one.</h1><p class="lead">Every engagement is matched to your team, growth goals, and long-term ownership needs.</p></div></div><div class="grid-2">{[
+    ['WordPress & WooCommerce Stores', '$5,000 – $12,000', 'Lean, fast storefronts stripped of unnecessary plugins.'],
+    ['Custom Admin Panels & Publishing', '$5,000 – $12,000', 'Editorial publishing workflows built for high-volume content teams.'],
+    ['Custom Web Tools & Client Portals', '$10,000+', 'Replace spreadsheets and scattered tools with a portal built around your operations.'],
+    ['Online Stores Built to Grow', '$5,000 – $12,000', 'B2B order matrices and conversion-focused checkouts for repeat buyers.'],
+    ['Company Sites & Portfolios', '$2,500 – $4,500', 'Authority sites and portfolios engineered to load fast and convert.'],
+    ['Fixing & Rebuilding Slow Sites', '$2,500 – $4,500', 'Audit bottlenecks, protect rankings, and move to a fast, clean foundation.'],
+  ].map(([name, price, description]) => <article class="card service-card"><span class="tag tag-accent">{price}</span><h3>{name}</h3><p>{description}</p><button class="btn btn-outline btn-sm" data-attach-service={`${name} (${price})`}>Configure brief →</button></article>)}</div></div></section></main>
+
+  <main id="view-pricing" class="spa-view"><section class="section"><div class="container"><div class="section-head"><div class="section-head-copy"><span class="eyebrow">Custom web app development pricing</span><h1>Transparent investment tiers focused on outcomes.</h1><p class="lead">No tech jargon, no hourly surprises. Clear deliverables and a 40 / 30 / 30 milestone schedule.</p></div></div><div class="grid-3">{tiers.map((tier) => <article class:list={['tier-card', { featured: tier.featured }]}>{tier.featured && <span class="tier-badge">Most popular</span>}<div><h3>{tier.name}</h3><strong class="tier-price">{tier.price}</strong><p class="tier-timeline">{tier.timeline} delivery</p></div><ul>{tier.features.map((feature) => <li>{feature}</li>)}</ul><button class="btn btn-primary" data-select-budget={tier.budget}>Select {tier.name}</button></article>)}</div><div class="pricing-note"><h2>40 / 30 / 30 milestone structure</h2><p>Kickoff and architecture · working staging build · launch and full ownership handoff.</p></div></div></section></main>
+
+  <main id="view-about" class="spa-view"><section class="hero"><div class="container hero-copy"><span class="eyebrow">About Build It Early</span><h1>Founder-led engineering built to outlast trends.</h1><p class="lead">An independent, remote-first studio serving ambitious founders worldwide—with direct senior builders who care about speed, clarity, and ownership.</p></div></section><section class="section"><div class="container"><div class="grid-2">{[['Build Once, Build Clean', 'Durable foundations from day one.'], ['Direct Senior Access', 'Talk directly with the people shipping your work.'], ['Plain-English Scope', 'Success measured in faster loads, fewer manual hours, and higher conversions.'], ['100% Client Ownership', 'Your code, content, and accounts stay under your control.']].map(([title, description]) => <article class="card"><h3>{title}</h3><p>{description}</p></article>)}</div></div></section></main>
+
+  <main id="view-contact" class="spa-view"><section class="section"><div class="container contact-layout"><div><span class="eyebrow">Contact</span><h1>Direct line to the studio.</h1><p class="lead">Reach out for project scopes, slow-site audits, or quick questions. Every message gets a direct reply under 24 hours.</p><article class="card"><span class="eyebrow">Studio email</span><h3>hello@builditearly.com</h3><button class="btn btn-outline btn-sm" data-copy-email="hello@builditearly.com">Copy email address</button></article><p class="caption">Under 24 hours · Mon–Sat · Remote-first worldwide</p></div><form class="form-card" id="contactForm"><h2>Send a quick message</h2><div class="field"><label for="ctName">Name</label><input class="input" id="ctName" required /></div><div class="field"><label for="ctEmail">Email</label><input class="input" id="ctEmail" type="email" required /></div><div class="field"><label for="ctTopic">Topic</label><select class="input" id="ctTopic"><option>New Project</option><option>Custom Web App</option><option>Fix Slow Existing Site</option><option>Technical SEO</option><option>General Question</option></select></div><div class="field"><label for="ctMessage">Message</label><textarea class="input" id="ctMessage" required></textarea></div><button class="btn btn-dark" type="submit">Prepare email draft</button><p class="success-box" id="ctSuccess" hidden>Email draft prepared. Send it from your mail app to complete your message.</p></form></div></section></main>
+
+  <main id="view-brief" class="spa-view"><section class="section"><div class="container contact-layout"><div><span class="eyebrow">Project brief configurator</span><h1>Configure your brief in 60 seconds.</h1><p class="lead">Share your starting point and budget. Generate a summary you can copy or send by email.</p></div><form class="form-card" id="briefForm"><div class="attached-spec" id="attachedSpecBox" hidden><span><strong>ATTACHED SPEC</strong><br /><span id="attachedSpecText"></span></span><button type="button" id="clearSpecBtn" aria-label="Remove attached spec">×</button></div><fieldset class="field"><legend>Starting point</legend><div class="chip-group" id="briefStartChips">{['New Website / Store', 'Custom Web App', 'Rebuild Slow Site', 'SEO & Growth'].map((value, i) => <button type="button" class:list={['chip', { selected: i === 0 }]} data-val={value}>{value}</button>)}</div></fieldset><fieldset class="field"><legend>Budget tier</legend><div class="chip-group" id="briefBudgetChips">{['MVP $5,500', 'Business App $12,000', 'Custom Platform $24,000+', 'Under $5,000', 'Not sure yet'].map((value, i) => <button type="button" class:list={['chip', { selected: i === 1 }]} data-val={value}>{value}</button>)}</div></fieldset><div class="field"><label for="bfName">Name</label><input class="input" id="bfName" required /></div><div class="field"><label for="bfEmail">Email</label><input class="input" id="bfEmail" type="email" required /></div><div class="field"><label for="bfUrl">Current website URL (optional)</label><input class="input" id="bfUrl" type="url" /></div><div class="field"><label for="bfNotes">Project notes</label><textarea class="input" id="bfNotes" required></textarea></div><button class="btn btn-primary" type="submit">Generate brief summary</button><div class="success-box" id="bfSuccess" hidden><strong>Brief ready</strong> <span id="bfRefId"></span><pre id="bfSummaryText"></pre><button type="button" class="btn btn-outline btn-sm" id="copyBriefBtn">Copy summary</button><a class="btn btn-outline btn-sm" id="mailtoBriefLink" href="mailto:hello@builditearly.com">Open email draft ↗</a></div></form></div></section></main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden><aside class="drawer-panel"><div class="drawer-header"><span class="tag tag-accent" id="drawerCategory"></span><button class="drawer-close" id="drawerClose" aria-label="Close case study">×</button></div><h2 id="drawerTitle"></h2><p class="drawer-meta" id="drawerMeta"></p><section><h3>Problem</h3><p id="drawerProblem"></p></section><section><h3>Solution</h3><p id="drawerSolution"></p></section><section><h3>Outcomes</h3><ul id="drawerOutcomes"></ul></section><button class="btn btn-primary" id="drawerUseBtn">Use this setup in brief →</button></aside></div>
+  <footer class="site-footer"><div class="container footer-grid"><div><a href="#home" class="logo footer-logo" data-route="home"><span class="logo-mark">BE</span>BUILD IT EARLY</a><p>Founder-led engineering building fast websites, custom web apps, and search foundations you own.</p></div><div><h3>Sitemap</h3>{[...navItems, 'brief'].map((item) => <a href={`#${item}`} data-route={item}>{item[0].toUpperCase() + item.slice(1)}</a>)}</div><div><h3>Direct</h3><button data-copy-email="hello@builditearly.com">hello@builditearly.com</button><span>Under 24h response SLA</span></div></div><div class="container footer-bottom">© 2026 BUILD IT EARLY <span>builditearly.com</span></div></footer>
+
+</SiteLayout>
