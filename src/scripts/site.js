@@ -184,7 +184,14 @@ document.querySelector('#homeFaqList')?.addEventListener('click', (event) => {
   const trigger = target.closest('.faq-trigger');
   if (!trigger) return;
   const item = trigger.closest('.faq-item');
-  const isOpen = item.classList.toggle('open');
+  const isOpen = !item.classList.contains('open');
+  document.querySelectorAll('#homeFaqList .faq-item.open').forEach((openItem) => {
+    if (openItem !== item) {
+      openItem.classList.remove('open');
+      openItem.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+    }
+  });
+  item.classList.toggle('open', isOpen);
   trigger.setAttribute('aria-expanded', String(isOpen));
 });
 
