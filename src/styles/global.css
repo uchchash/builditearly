@@ -163,9 +163,10 @@ tr:last-child td { border-bottom: 0; }
 .faq-index { color: var(--muted); font-family: var(--font-mono); font-size: 10px; }
 .faq-icon { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border: 1px solid var(--border); border-radius: 8px; font-size: 19px; transition: transform .2s ease; }
 .faq-item.open .faq-icon { transform: rotate(45deg); color: #fff; border-color: var(--accent); background: var(--accent); }
-.faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
+.faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s cubic-bezier(.22, 1, .36, 1); }
 .faq-item.open .faq-panel { grid-template-rows: 1fr; }
-.faq-panel p { overflow: hidden; max-width: 70ch; padding: 0 42px 20px; color: var(--ink-2); font-size: 14px; line-height: 1.7; }
+.faq-panel-inner { min-height: 0; overflow: hidden; }
+.faq-panel p { max-width: 70ch; padding: 0 42px 20px; color: var(--ink-2); font-size: 14px; line-height: 1.7; }
 .contact-band, .contact-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 42px; }
 .contact-band > div { display: flex; flex-direction: column; align-items: flex-start; gap: 17px; }
 .contact-band > div > p { max-width: 48ch; color: var(--dark-muted); }
@@ -182,8 +183,13 @@ fieldset.field { min-width: 0; margin: 0; padding: 0; border: 0; }
 .attached-spec { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid rgb(15 57 194 / 25%); border-radius: 8px; background: var(--accent-soft); font-size: 12px; }
 .attached-spec strong { color: var(--accent); font-family: var(--font-mono); font-size: 10px; }
 .attached-spec button, .drawer-close { border: 0; background: transparent; font-size: 22px; }
-.service-card { min-height: 230px; }
-.service-card .btn { align-self: flex-start; margin-top: auto; }
+.service-card { min-height: 260px; }
+.service-card-header { min-height: 48px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.service-card-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--border); }
+.service-card-footer > div { display: flex; flex-direction: column; }
+.service-price-label { color: var(--muted); font-family: var(--font-mono); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
+.service-price { margin-top: 2px; color: var(--ink); font-family: var(--font-display); font-size: 16px; line-height: 1.25; }
+.service-card .btn { align-self: flex-end; flex: 0 0 auto; }
 .pricing-note { margin-top: 30px; padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-alt); }
 .pricing-note h2 { margin-bottom: 8px; font-size: 1.25rem; }
 .pricing-note p { color: var(--ink-2); font-size: 13px; }
@@ -232,6 +238,8 @@ fieldset.field { min-width: 0; margin: 0; padding: 0; border: 0; }
   .metrics strong { font-size: 12px; }
   .metrics span { font-size: 8px; }
   .faq-panel p { padding-right: 4px; padding-left: 0; }
+  .service-card-footer { align-items: stretch; flex-direction: column; }
+  .service-card .btn { align-self: flex-start; }
   .contact-band, .contact-layout { gap: 28px; }
   .footer-bottom { flex-wrap: wrap; }
 }
